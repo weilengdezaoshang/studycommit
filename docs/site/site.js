@@ -1,175 +1,188 @@
-/* global window, document, getComputedStyle, requestAnimationFrame, IntersectionObserver */
-;(() => {
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)')
-  const animations = new Set()
-  const easeOut = 'cubic-bezier(.2,.8,.2,1)'
-  const token = (name, fallback) =>
-    parseFloat(getComputedStyle(document.documentElement).getPropertyValue(name)) || fallback
-  const fast = token('--duration-fast', 150)
-  const normal = token('--duration-normal', 240)
-  const slow = token('--duration-slow', 420)
-
-  // All content is visible in CSS. Unsupported APIs and reduced motion keep that final state.
-  function animate(element, frames, duration, delay = 0) {
-    if (!element || reduced.matches || typeof element.animate !== 'function') {
-      return
-    }
-    let animation
-    try {
-      animation = element.animate(frames, {
-        duration,
-        delay,
-        easing: easeOut,
-        fill: 'backwards',
-      })
-    } catch {
-      return
-    }
-    animations.add(animation)
-    animation.finished.catch(() => {}).finally(() => animations.delete(animation))
+/* global document, ResizeObserver, StudyCommitSketch, window */
+/* Standalone, progressively enhanced product demos. No account data is used. */
+const menu = document.querySelector('.mobile-menu')
+const menuSummary = menu?.querySelector('summary')
+menu?.addEventListener('click', (event) => {
+  if (event.target.closest('a')) {
+    menu.open = false
   }
-  function cancelMotion() {
-    if (reduced.matches) {
-      animations.forEach((animation) => animation.cancel())
-      animations.clear()
-    }
+})
+document.addEventListener('click', (event) => {
+  if (menu?.open && !menu.contains(event.target)) {
+    menu.open = false
   }
-  reduced.addEventListener('change', cancelMotion)
+})
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && menu?.open) {
+    menu.open = false
+    menuSummary?.focus()
+  }
+})
 
-  // Text is always readable. Only the decorative notes settle once.
-  const notes = document.querySelectorAll('[data-hero-note]')
-  if (window.scrollY < 80) {
-    requestAnimationFrame(() => {
-      const image = document.querySelector('.peeking-cat')
-      // Do not delay content or replay a late illustration.
-      if (image?.complete) {
-        notes.forEach((note, index) =>
-          animate(
-            note,
-            [
-              { transform: 'translateY(12px)', opacity: 0 },
-              { transform: 'translateY(0)', opacity: 1 },
-            ],
-            slow,
-            index * 60,
-          ),
-        )
+const tabList = document.querySelector('[data-tabs]')
+const tabs = Array.from(document.querySelectorAll('[data-panel]'))
+const panels = Array.from(document.querySelectorAll('[data-product-panel]'))
+function selectPanel(tab, focus = false) {
+  tabs.forEach((item) => {
+    const selected = item === tab
+    item.setAttribute('aria-selected', String(selected))
+    item.tabIndex = selected ? 0 : -1
+  })
+  panels.forEach((panel) => {
+    panel.hidden = panel.dataset.productPanel !== tab.dataset.panel
+  })
+  if (focus) {
+    tab.focus()
+  }
+}
+if (tabList && tabs.length && panels.length) {
+  tabList.setAttribute('role', 'tablist')
+  tabs.forEach((tab, index) => {
+    tab.setAttribute('role', 'tab')
+    tab.setAttribute('aria-controls', `panel-${tab.dataset.panel}`)
+    tab.addEventListener('click', () => selectPanel(tab))
+    tab.addEventListener('keydown', (event) => {
+      let target = index
+      if (event.key === 'ArrowRight') {
+        target = (index + 1) % tabs.length
+      } else if (event.key === 'ArrowLeft') {
+        target = (index - 1 + tabs.length) % tabs.length
+      } else if (event.key === 'Home') {
+        target = 0
+      } else if (event.key === 'End') {
+        target = tabs.length - 1
+      } else {
+        return
       }
-      const underline = document.querySelector('.hero-underline')
-      if (underline && !reduced.matches && typeof underline.animate === 'function') {
-        try {
-          const animation = underline.animate(
-            [{ transform: 'scaleX(0) rotate(-1deg)' }, { transform: 'scaleX(1) rotate(-1deg)' }],
-            { duration: slow, easing: easeOut, pseudoElement: '::after' },
-          )
-          animations.add(animation)
-          animation.finished.catch(() => {}).finally(() => animations.delete(animation))
-        } catch {
-          // Unsupported pseudo-element animation leaves the CSS underline visible.
-        }
-      }
+      event.preventDefault()
+      selectPanel(tabs[target], true)
     })
-  }
+  })
+  panels.forEach((panel) => {
+    panel.setAttribute('role', 'tabpanel')
+    panel.setAttribute('aria-labelledby', `tab-${panel.dataset.productPanel}`)
+    panel.tabIndex = 0
+  })
+  const initialTab = window.matchMedia('(max-width: 760px)').matches
+    ? (tabs.find((tab) => tab.dataset.panel === 'mobile') ?? tabs[0])
+    : tabs[0]
+  selectPanel(initialTab)
+  tabList.hidden = false
+  document.querySelector('.product-section').classList.add('tabs-ready')
+}
 
-  if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (!entry.isIntersecting) {
-            continue
-          }
-          observer.unobserve(entry.target)
-          if (entry.target.hasAttribute('data-flow')) {
-            entry.target.querySelectorAll('[data-flow-paper]').forEach((paper, index) => {
-              animate(
-                paper,
-                [
-                  { opacity: 0, transform: 'translateY(8px)' },
-                  { opacity: 1, transform: 'translateY(0)' },
-                ],
-                normal,
-                index * 80,
-              )
-            })
-            // Animate the stroke, keeping mobile arrow rotation intact.
-            entry.target.querySelectorAll('.flow-arrow path').forEach((path, index) => {
-              const length = path.getTotalLength()
-              animate(
-                path,
-                [
-                  { strokeDasharray: length, strokeDashoffset: length },
-                  { strokeDasharray: length, strokeDashoffset: 0 },
-                ],
-                normal,
-                normal + index * 80,
-              )
-            })
-          } else {
-            animate(
-              entry.target,
-              [
-                { opacity: 0, transform: 'translateY(16px)' },
-                { opacity: 1, transform: 'translateY(0)' },
-              ],
-              slow,
-            )
-          }
-        }
-      },
-      { threshold: 0.15 },
-    )
-    document
-      .querySelectorAll('[data-reveal], [data-flow]')
-      .forEach((element) => observer.observe(element))
-  }
-
-  const menu = document.querySelector('.mobile-menu')
-  menu?.querySelectorAll('a').forEach((link) =>
-    link.addEventListener('click', () => {
-      menu.open = false
-      const hash = link.getAttribute('href')
-      if (hash?.startsWith('#')) {
-        const target = document.querySelector(hash)
-        if (target) {
-          target.setAttribute('tabindex', '-1')
-          target.focus({ preventScroll: true })
-        }
+const artworks = {
+  spring: {
+    src: './assets/puzzles/spring-rabbit.jpg',
+    title: '春日来信',
+    number: '001',
+    alt: '水彩画《春日来信》：兔子带着信，走过开满鲜花的春日小路',
+  },
+  seaside: {
+    src: './assets/puzzles/seaside-cat.jpg',
+    title: '海边慢读',
+    number: '002',
+    alt: '彩铅画《海边慢读》：小猫坐在海边读书，远处是蓝色的大海',
+  },
+}
+const puzzleGrid = document.querySelector('.puzzle-grid')
+const pieces = Array.from(puzzleGrid?.children ?? [])
+const revealButton = document.querySelector('#reveal-piece')
+const progress = document.querySelector('#puzzle-progress')
+const artworkButtons = Array.from(document.querySelectorAll('[data-artwork]'))
+// Reveal an irregular patchwork, keeping the final scene a little surprising.
+const revealOrder = [0, 2, 4, 5, 8, 10, 6, 9, 1, 7, 3, 11]
+let revealedCount = 6
+function renderPuzzle() {
+  const revealed = new Set(revealOrder.slice(0, revealedCount))
+  pieces.forEach((piece, index) => piece.classList.toggle('revealed', revealed.has(index)))
+  const complete = revealedCount === pieces.length
+  progress.textContent = complete
+    ? '12 / 12 块 · 已收集完整'
+    : `${revealedCount} / 12 块 · 风景正在出现`
+  revealButton.disabled = complete
+  revealButton.firstChild.textContent = complete ? '这一幅，拼好啦 ' : '看看下一块 '
+}
+if (puzzleGrid && pieces.length === 12 && revealButton && progress) {
+  puzzleGrid.hidden = false
+  document.querySelector('[data-puzzle-picker]').hidden = false
+  document.querySelector('.puzzle-controls').hidden = false
+  renderPuzzle()
+  revealButton.addEventListener('click', () => {
+    revealedCount = Math.min(pieces.length, revealedCount + 1)
+    renderPuzzle()
+  })
+  document.querySelector('#reset-puzzle').addEventListener('click', () => {
+    revealedCount = 6
+    renderPuzzle()
+  })
+  artworkButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+      const artwork = artworks[button.dataset.artwork]
+      if (!artwork) {
+        return
       }
-    }),
-  )
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && menu?.open) {
-      menu.open = false
-      menu.querySelector('summary').focus()
-    }
+      const image = document.querySelector('#puzzle-art')
+      image.src = artwork.src
+      image.alt = artwork.alt
+      document.querySelector('#artwork-title').textContent = artwork.title
+      document.querySelector('.artwork-number').textContent = `画册 / ${artwork.number}`
+      artworkButtons.forEach((item) => item.setAttribute('aria-pressed', String(item === button)))
+      revealedCount = 6
+      renderPuzzle()
+    })
   })
-  document.addEventListener('click', (event) => {
-    if (menu?.open && !menu.contains(event.target)) {
-      menu.open = false
-    }
-  })
+}
 
-  const copy = document.getElementById('copy-code')
-  const status = document.getElementById('copy-status')
-  let resetTimer
-  copy.hidden = false
-  copy.addEventListener('click', async () => {
-    clearTimeout(resetTimer)
-    copy.disabled = true
-    status.textContent = ''
+const copyButton = document.querySelector('#copy-command')
+const copyStatus = document.querySelector('#copy-status')
+if (copyButton && navigator.clipboard?.writeText) {
+  copyButton.hidden = false
+  copyButton.addEventListener('click', async () => {
+    copyButton.disabled = true
     try {
-      await navigator.clipboard.writeText('pnpm install\npnpm dev:desktop\npnpm dev:mobile')
-      copy.textContent = '已复制'
-      status.textContent = '启动命令已复制。桌面端与移动端可在不同终端分别启动。'
-      animate(copy, [{ opacity: 0.65 }, { opacity: 1 }], fast)
+      await navigator.clipboard.writeText(
+        document.querySelector('#start-command').textContent.trim(),
+      )
+      copyStatus.textContent = '命令已复制，记得先进入项目目录。'
     } catch {
-      copy.textContent = '重试复制'
-      status.textContent = '复制失败，请手动选择代码后复制。'
+      copyStatus.textContent = '未能自动复制，请直接选中上方命令复制。'
     } finally {
-      copy.disabled = false
-      resetTimer = setTimeout(() => {
-        copy.textContent = '复制命令'
-      }, 2000)
+      copyButton.disabled = false
     }
   })
-})()
+}
+
+// The website uses the applications' shared paper contour, measured at its real size.
+if (typeof StudyCommitSketch !== 'undefined' && typeof ResizeObserver !== 'undefined') {
+  const namespace = 'http://www.w3.org/2000/svg'
+  document.querySelectorAll('[data-sketch]').forEach((element) => {
+    const svg = document.createElementNS(namespace, 'svg')
+    svg.setAttribute('aria-hidden', 'true')
+    svg.classList.add('sketch-contour')
+    const shadow = document.createElementNS(namespace, 'path')
+    const face = document.createElementNS(namespace, 'path')
+    shadow.classList.add('sketch-shadow')
+    shadow.setAttribute('transform', 'translate(3,4)')
+    face.classList.add('sketch-face')
+    svg.append(shadow, face)
+    element.prepend(svg)
+    const draw = () => {
+      const { width, height } = element.getBoundingClientRect()
+      if (!width || !height) {
+        return
+      }
+      const path = StudyCommitSketch.sketchPaperPath(
+        width - 5,
+        height - 2,
+        element.dataset.sketch === 'bubble',
+      )
+      svg.setAttribute('viewBox', `0 0 ${width} ${height + 14}`)
+      shadow.setAttribute('d', path)
+      face.setAttribute('d', path)
+      element.classList.add('sketch-ready')
+    }
+    new ResizeObserver(draw).observe(element)
+    draw()
+  })
+}

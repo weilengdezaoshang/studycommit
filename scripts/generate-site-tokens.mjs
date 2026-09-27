@@ -4,6 +4,7 @@ import { spacing } from '../packages/design-tokens/src/spacing.ts'
 import { radii } from '../packages/design-tokens/src/radii.ts'
 import { motion } from '../packages/design-tokens/src/motion.ts'
 import { typography } from '../packages/design-tokens/src/typography.ts'
+import { comic } from '../packages/design-tokens/src/comic.ts'
 
 const kebab = (key) => key.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`)
 const declarations = []
@@ -14,6 +15,9 @@ for (const key of ['warning', 'warningSurface', 'success', 'successSurface']) {
 }
 Object.entries(spacing).forEach(([key, value]) => add(`space-${kebab(key)}`, `${value}px`))
 Object.entries(radii).forEach(([key, value]) => add(`radius-${key}`, `${value}px`))
+add('comic-outline', `${comic.outlineWidth}px`)
+add('comic-corner-sm', `${comic.cornerSmall}px`)
+add('comic-corner-lg', `${comic.cornerLarge}px`)
 for (const key of ['durationFast', 'durationNormal', 'durationSlow']) {
   add(kebab(key), `${motion[key]}ms`)
 }

@@ -34,6 +34,9 @@
   --radius-md: 12px;
   --radius-lg: 20px;
   --radius-pill: 999px;
+  --comic-outline: 1.5px;
+  --comic-corner-sm: 5px;
+  --comic-corner-lg: 12px;
   --duration-fast: 150ms;
   --duration-normal: 240ms;
   --duration-slow: 420ms;
