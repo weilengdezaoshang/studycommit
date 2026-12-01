@@ -8,7 +8,7 @@
 
 ## 本项目的 Pages
 
-现有站点使用仓库已有的 Pages 部署流程发布 main 分支中的 docs 目录。下载首页为 `/studycommit/`，项目介绍页的下载区为 `/studycommit/site/#apk`。下载区直接嵌入同一份下载页。发布新的 APK 后刷新即可看到，无需再次部署网站。
+现有站点使用仓库已有的 Pages 部署流程发布 main 分支中的 docs 目录。项目主页为 `/studycommit/`，独立下载页为 `/studycommit/download.html`，项目介绍页的下载区为 `/studycommit/site/#apk`。下载区直接嵌入同一份下载页。发布新的 APK 后刷新即可看到，无需再次部署网站。
 
 在这台 macOS 机器上，Android Gradle 构建使用 Homebrew JDK 21。若默认 Java 为 25，可在当前终端执行：
 
@@ -20,7 +20,7 @@ export ANDROID_HOME="$HOME/Library/Android/sdk"
 
 ## 在独立分发仓库部署下载页
 
-将 `docs/index.html` 放入托管下载页的仓库并推送至 `main`。在 **Settings → Pages → Build and deployment** 选择 **Deploy from a branch**，选择 **main** 分支和 **/docs** 目录并保存。部署后访问 `https://{owner}.github.io/{repo}/`。该设置会公开所选目录的内容；独立下载仓库只需放入下载页，若无介绍站可移除页面上的项目介绍链接。
+将 `docs/download.html` 复制为托管下载页仓库的 `docs/index.html`并推送至 `main`。在 **Settings → Pages → Build and deployment** 选择 **Deploy from a branch**，选择 **main** 分支和 **/docs** 目录并保存。部署后访问 `https://{owner}.github.io/{repo}/`。该设置会公开所选目录的内容；独立下载仓库只需放入下载页，若无介绍站可移除页面上的项目介绍链接。
 
 项目 Pages 地址会自动推断仓库。使用自定义域名或从其他仓库读取 Release 时，在 HTML 顶部填写 `RELEASE_OWNER` 和 `RELEASE_REPO`（分别为所有者和仓库名）。页面每次打开都向 GitHub 请求最近 20 个 Release，展示其中的 APK。二维码服务接收公开下载链接生成图片。后续发布只需上传 Release。
 
