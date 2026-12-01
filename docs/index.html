@@ -303,8 +303,28 @@
               encodeURIComponent(repo) +
               '/releases?per_page=20',
           )
-          if (!response.ok) throw new Error('HTTP ' + response.status)
-          const releases = await response.json()
+          const limited = response.status === 403 || response.status === 429
+          const useSnapshot = limited && owner === 'weilengdezaoshang' && repo === 'studycommit'
+          if (!response.ok && !useSnapshot) throw new Error('HTTP ' + response.status)
+          const releases = useSnapshot
+            ? [
+                {
+                  assets: [
+                    {
+                      browser_download_url:
+                        'https://github.com/weilengdezaoshang/studycommit/releases/download/v0.1.0-20261201-2023/app-v0.1.0-20261201-2023.apk',
+                      download_count: 0,
+                      name: 'app-v0.1.0-20261201-2023.apk',
+                      size: 161874883,
+                      state: 'uploaded',
+                    },
+                  ],
+                  body: '公开测试构建，使用 Android Debug 测试签名。',
+                  published_at: '2026-12-01T12:27:51Z',
+                  tag_name: 'v0.1.0-20261201-2023',
+                },
+              ]
+            : await response.json()
           const list = document.createDocumentFragment()
           const archive = document.createDocumentFragment()
           for (const release of releases.sort(
@@ -322,7 +342,7 @@
             const card = latest ? add(list, 'article', '') : add(archive, 'details', '', 'history')
             const title = add(card, latest ? 'p' : 'summary', '')
             add(title, 'span', release.tag_name, 'tag')
-            if (latest) add(title, 'small', '最新', 'badge')
+            if (latest) add(title, 'small', useSnapshot ? '已验证版本' : '最新', 'badge')
             const date = add(
               latest ? card : title,
               'time',
@@ -357,6 +377,13 @@
           statusText.textContent = list.childElementCount
             ? ''
             : '最近 20 个版本中还没有可下载的 APK。'
+          if (useSnapshot) {
+            statusText.hidden = false
+            statusText.textContent = 'GitHub 暂时限制版本查询，以下为已验证的安装包。'
+            const releasesLink = add(statusText, 'a', '查看所有 Release ↗')
+            releasesLink.href = 'https://github.com/weilengdezaoshang/studycommit/releases'
+            releasesLink.target = '_top'
+          }
           versions.replaceChildren(list)
         } catch (error) {
           statusText.textContent = '加载失败，请稍后刷新页面。' + error.message
