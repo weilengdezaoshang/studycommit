@@ -1379,3 +1379,22 @@ pre {
     transition: none !important;
   }
 }
+
+/* 下载便签与记录册共用雾蓝方格纸。 */
+body {
+  background-color: var(--selected-surface);
+  background-image:
+    linear-gradient(#b3c8e045 1px, transparent 1px),
+    linear-gradient(90deg, #b3c8e045 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+.apk-section iframe {
+  display: block;
+  width: 100%;
+  height: 460px;
+  border: 0;
+}
+.apk-section > a {
+  display: inline-block;
+  margin-top: 8px;
+}

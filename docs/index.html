@@ -1,14 +1,368 @@
 <!doctype html>
 <html lang="zh-CN">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="refresh" content="0;url=./site/">
-<title>StudyCommit</title>
-<link rel="canonical" href="./site/">
-</head>
-<body>
-<script>location.replace('./site/')</script>
-<p style="font-family:sans-serif;padding:24px">正在跳转到 <a href="./site/">StudyCommit 介绍页</a>…</p>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <script>
+      // 自定义域名或跨仓库下载时填写 Release 所在仓库。
+      const RELEASE_OWNER = ''
+      const RELEASE_REPO = ''
+      if (window.parent !== window && new URLSearchParams(location.search).has('embed'))
+        document.documentElement.classList.add('embedded')
+    </script>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Android 下载 · StudyCommit</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%22-1%20-1%2024%2019%22%20shape-rendering%3D%22crispEdges%22%3E%3Cpath%20fill%3D%22%23354456%22%20d%3D%22M2%200h1v1h-1zM3%200h1v1h-1zM18%200h1v1h-1zM19%200h1v1h-1zM2%201h1v1h-1zM4%201h1v1h-1zM17%201h1v1h-1zM19%201h1v1h-1zM2%202h1v1h-1zM5%202h1v1h-1zM16%202h1v1h-1zM19%202h1v1h-1zM2%203h1v1h-1zM5%203h1v1h-1zM6%203h1v1h-1zM7%203h1v1h-1zM8%203h1v1h-1zM9%203h1v1h-1zM10%203h1v1h-1zM11%203h1v1h-1zM12%203h1v1h-1zM13%203h1v1h-1zM14%203h1v1h-1zM15%203h1v1h-1zM16%203h1v1h-1zM19%203h1v1h-1zM2%204h1v1h-1zM7%204h1v1h-1zM10%204h1v1h-1zM11%204h1v1h-1zM14%204h1v1h-1zM19%204h1v1h-1zM2%205h1v1h-1zM7%205h1v1h-1zM8%205h1v1h-1zM10%205h1v1h-1zM11%205h1v1h-1zM13%205h1v1h-1zM14%205h1v1h-1zM19%205h1v1h-1zM1%206h1v1h-1zM8%206h1v1h-1zM13%206h1v1h-1zM20%206h1v1h-1zM1%207h1v1h-1zM2%207h1v1h-1zM3%207h1v1h-1zM18%207h1v1h-1zM19%207h1v1h-1zM20%207h1v1h-1zM1%208h1v1h-1zM5%208h1v1h-1zM6%208h1v1h-1zM7%208h1v1h-1zM14%208h1v1h-1zM15%208h1v1h-1zM16%208h1v1h-1zM20%208h1v1h-1zM0%209h1v1h-1zM5%209h1v1h-1zM8%209h1v1h-1zM13%209h1v1h-1zM16%209h1v1h-1zM20%209h1v1h-1zM0%2010h1v1h-1zM1%2010h1v1h-1zM5%2010h1v1h-1zM8%2010h1v1h-1zM13%2010h1v1h-1zM16%2010h1v1h-1zM20%2010h1v1h-1zM21%2010h1v1h-1zM1%2011h1v1h-1zM6%2011h1v1h-1zM7%2011h1v1h-1zM14%2011h1v1h-1zM15%2011h1v1h-1zM20%2011h1v1h-1zM1%2012h1v1h-1zM2%2012h1v1h-1zM3%2012h1v1h-1zM18%2012h1v1h-1zM19%2012h1v1h-1zM20%2012h1v1h-1zM2%2013h1v1h-1zM19%2013h1v1h-1zM3%2014h1v1h-1zM4%2014h1v1h-1zM10%2014h1v1h-1zM11%2014h1v1h-1zM17%2014h1v1h-1zM18%2014h1v1h-1zM5%2015h1v1h-1zM6%2015h1v1h-1zM15%2015h1v1h-1zM16%2015h1v1h-1zM7%2016h1v1h-1zM8%2016h1v1h-1zM9%2016h1v1h-1zM10%2016h1v1h-1zM11%2016h1v1h-1zM12%2016h1v1h-1zM13%2016h1v1h-1zM14%2016h1v1h-1z%22%2F%3E%3Cpath%20fill%3D%22%23dbe2e8%22%20d%3D%22M3%201h1v1h-1zM18%201h1v1h-1zM4%202h1v1h-1zM17%202h1v1h-1zM3%204h1v1h-1zM18%204h1v1h-1zM4%206h1v1h-1zM5%206h1v1h-1zM6%206h1v1h-1zM7%206h1v1h-1zM9%206h1v1h-1zM10%206h1v1h-1zM11%206h1v1h-1zM12%206h1v1h-1zM14%206h1v1h-1zM15%206h1v1h-1zM16%206h1v1h-1zM17%206h1v1h-1zM4%207h1v1h-1zM5%207h1v1h-1zM6%207h1v1h-1zM7%207h1v1h-1zM8%207h1v1h-1zM9%207h1v1h-1zM10%207h1v1h-1zM11%207h1v1h-1zM12%207h1v1h-1zM13%207h1v1h-1zM14%207h1v1h-1zM15%207h1v1h-1zM16%207h1v1h-1zM17%207h1v1h-1zM2%208h1v1h-1zM3%208h1v1h-1zM4%208h1v1h-1zM8%208h1v1h-1zM9%208h1v1h-1zM10%208h1v1h-1zM11%208h1v1h-1zM12%208h1v1h-1zM13%208h1v1h-1zM17%208h1v1h-1zM18%208h1v1h-1zM19%208h1v1h-1zM4%209h1v1h-1zM9%209h1v1h-1zM10%209h1v1h-1zM11%209h1v1h-1zM12%209h1v1h-1zM17%209h1v1h-1zM9%2010h1v1h-1zM10%2010h1v1h-1zM11%2010h1v1h-1zM12%2010h1v1h-1zM2%2011h1v1h-1zM3%2011h1v1h-1zM4%2011h1v1h-1zM5%2011h1v1h-1zM8%2011h1v1h-1zM9%2011h1v1h-1zM10%2011h1v1h-1zM11%2011h1v1h-1zM12%2011h1v1h-1zM13%2011h1v1h-1zM16%2011h1v1h-1zM17%2011h1v1h-1zM18%2011h1v1h-1zM19%2011h1v1h-1zM4%2012h1v1h-1zM5%2012h1v1h-1zM6%2012h1v1h-1zM15%2012h1v1h-1zM16%2012h1v1h-1zM17%2012h1v1h-1zM5%2013h1v1h-1zM6%2013h1v1h-1zM15%2013h1v1h-1zM16%2013h1v1h-1zM5%2014h1v1h-1zM6%2014h1v1h-1zM15%2014h1v1h-1zM16%2014h1v1h-1z%22%2F%3E%3Cpath%20fill%3D%22%2398a6b5%22%20d%3D%22M4%204h1v1h-1zM5%204h1v1h-1zM6%204h1v1h-1zM8%204h1v1h-1zM9%204h1v1h-1zM12%204h1v1h-1zM13%204h1v1h-1zM15%204h1v1h-1zM16%204h1v1h-1zM17%204h1v1h-1zM3%205h1v1h-1zM4%205h1v1h-1zM5%205h1v1h-1zM6%205h1v1h-1zM9%205h1v1h-1zM12%205h1v1h-1zM15%205h1v1h-1zM16%205h1v1h-1zM17%205h1v1h-1zM18%205h1v1h-1zM2%206h1v1h-1zM3%206h1v1h-1zM18%206h1v1h-1zM19%206h1v1h-1zM1%209h1v1h-1zM2%209h1v1h-1zM3%209h1v1h-1zM18%209h1v1h-1zM19%209h1v1h-1zM2%2010h1v1h-1zM3%2010h1v1h-1zM4%2010h1v1h-1zM17%2010h1v1h-1zM18%2010h1v1h-1zM19%2010h1v1h-1zM3%2013h1v1h-1zM4%2013h1v1h-1zM17%2013h1v1h-1zM18%2013h1v1h-1z%22%2F%3E%3Cpath%20fill%3D%22%23e4a9ae%22%20d%3D%22M3%202h1v1h-1zM18%202h1v1h-1zM3%203h1v1h-1zM4%203h1v1h-1zM17%203h1v1h-1zM18%203h1v1h-1zM10%2013h1v1h-1zM11%2013h1v1h-1z%22%2F%3E%3Cpath%20fill%3D%22%23fffdf8%22%20d%3D%22M7%209h1v1h-1zM14%209h1v1h-1zM7%2012h1v1h-1zM8%2012h1v1h-1zM9%2012h1v1h-1zM10%2012h1v1h-1zM11%2012h1v1h-1zM12%2012h1v1h-1zM13%2012h1v1h-1zM14%2012h1v1h-1zM7%2013h1v1h-1zM8%2013h1v1h-1zM9%2013h1v1h-1zM12%2013h1v1h-1zM13%2013h1v1h-1zM14%2013h1v1h-1zM7%2014h1v1h-1zM8%2014h1v1h-1zM9%2014h1v1h-1zM12%2014h1v1h-1zM13%2014h1v1h-1zM14%2014h1v1h-1zM7%2015h1v1h-1zM8%2015h1v1h-1zM9%2015h1v1h-1zM10%2015h1v1h-1zM11%2015h1v1h-1zM12%2015h1v1h-1zM13%2015h1v1h-1zM14%2015h1v1h-1z%22%2F%3E%3Cpath%20fill%3D%22%238fb796%22%20d%3D%22M6%209h1v1h-1zM15%209h1v1h-1zM6%2010h1v1h-1zM7%2010h1v1h-1zM14%2010h1v1h-1zM15%2010h1v1h-1z%22%2F%3E%3C%2Fsvg%3E"
+    />
+    <style>
+      :root {
+        --ink: #303d50;
+        --muted: #59677b;
+        --blue: #4a6388;
+        --line: #a6b8d2;
+        --paper: #fffefc;
+        --cat: url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%22-1%20-1%2024%2019%22%20shape-rendering%3D%22crispEdges%22%3E%3Cpath%20fill%3D%22%23354456%22%20d%3D%22M2%200h1v1h-1zM3%200h1v1h-1zM18%200h1v1h-1zM19%200h1v1h-1zM2%201h1v1h-1zM4%201h1v1h-1zM17%201h1v1h-1zM19%201h1v1h-1zM2%202h1v1h-1zM5%202h1v1h-1zM16%202h1v1h-1zM19%202h1v1h-1zM2%203h1v1h-1zM5%203h1v1h-1zM6%203h1v1h-1zM7%203h1v1h-1zM8%203h1v1h-1zM9%203h1v1h-1zM10%203h1v1h-1zM11%203h1v1h-1zM12%203h1v1h-1zM13%203h1v1h-1zM14%203h1v1h-1zM15%203h1v1h-1zM16%203h1v1h-1zM19%203h1v1h-1zM2%204h1v1h-1zM7%204h1v1h-1zM10%204h1v1h-1zM11%204h1v1h-1zM14%204h1v1h-1zM19%204h1v1h-1zM2%205h1v1h-1zM7%205h1v1h-1zM8%205h1v1h-1zM10%205h1v1h-1zM11%205h1v1h-1zM13%205h1v1h-1zM14%205h1v1h-1zM19%205h1v1h-1zM1%206h1v1h-1zM8%206h1v1h-1zM13%206h1v1h-1zM20%206h1v1h-1zM1%207h1v1h-1zM2%207h1v1h-1zM3%207h1v1h-1zM18%207h1v1h-1zM19%207h1v1h-1zM20%207h1v1h-1zM1%208h1v1h-1zM5%208h1v1h-1zM6%208h1v1h-1zM7%208h1v1h-1zM14%208h1v1h-1zM15%208h1v1h-1zM16%208h1v1h-1zM20%208h1v1h-1zM0%209h1v1h-1zM5%209h1v1h-1zM8%209h1v1h-1zM13%209h1v1h-1zM16%209h1v1h-1zM20%209h1v1h-1zM0%2010h1v1h-1zM1%2010h1v1h-1zM5%2010h1v1h-1zM8%2010h1v1h-1zM13%2010h1v1h-1zM16%2010h1v1h-1zM20%2010h1v1h-1zM21%2010h1v1h-1zM1%2011h1v1h-1zM6%2011h1v1h-1zM7%2011h1v1h-1zM14%2011h1v1h-1zM15%2011h1v1h-1zM20%2011h1v1h-1zM1%2012h1v1h-1zM2%2012h1v1h-1zM3%2012h1v1h-1zM18%2012h1v1h-1zM19%2012h1v1h-1zM20%2012h1v1h-1zM2%2013h1v1h-1zM19%2013h1v1h-1zM3%2014h1v1h-1zM4%2014h1v1h-1zM10%2014h1v1h-1zM11%2014h1v1h-1zM17%2014h1v1h-1zM18%2014h1v1h-1zM5%2015h1v1h-1zM6%2015h1v1h-1zM15%2015h1v1h-1zM16%2015h1v1h-1zM7%2016h1v1h-1zM8%2016h1v1h-1zM9%2016h1v1h-1zM10%2016h1v1h-1zM11%2016h1v1h-1zM12%2016h1v1h-1zM13%2016h1v1h-1zM14%2016h1v1h-1z%22%2F%3E%3Cpath%20fill%3D%22%23dbe2e8%22%20d%3D%22M3%201h1v1h-1zM18%201h1v1h-1zM4%202h1v1h-1zM17%202h1v1h-1zM3%204h1v1h-1zM18%204h1v1h-1zM4%206h1v1h-1zM5%206h1v1h-1zM6%206h1v1h-1zM7%206h1v1h-1zM9%206h1v1h-1zM10%206h1v1h-1zM11%206h1v1h-1zM12%206h1v1h-1zM14%206h1v1h-1zM15%206h1v1h-1zM16%206h1v1h-1zM17%206h1v1h-1zM4%207h1v1h-1zM5%207h1v1h-1zM6%207h1v1h-1zM7%207h1v1h-1zM8%207h1v1h-1zM9%207h1v1h-1zM10%207h1v1h-1zM11%207h1v1h-1zM12%207h1v1h-1zM13%207h1v1h-1zM14%207h1v1h-1zM15%207h1v1h-1zM16%207h1v1h-1zM17%207h1v1h-1zM2%208h1v1h-1zM3%208h1v1h-1zM4%208h1v1h-1zM8%208h1v1h-1zM9%208h1v1h-1zM10%208h1v1h-1zM11%208h1v1h-1zM12%208h1v1h-1zM13%208h1v1h-1zM17%208h1v1h-1zM18%208h1v1h-1zM19%208h1v1h-1zM4%209h1v1h-1zM9%209h1v1h-1zM10%209h1v1h-1zM11%209h1v1h-1zM12%209h1v1h-1zM17%209h1v1h-1zM9%2010h1v1h-1zM10%2010h1v1h-1zM11%2010h1v1h-1zM12%2010h1v1h-1zM2%2011h1v1h-1zM3%2011h1v1h-1zM4%2011h1v1h-1zM5%2011h1v1h-1zM8%2011h1v1h-1zM9%2011h1v1h-1zM10%2011h1v1h-1zM11%2011h1v1h-1zM12%2011h1v1h-1zM13%2011h1v1h-1zM16%2011h1v1h-1zM17%2011h1v1h-1zM18%2011h1v1h-1zM19%2011h1v1h-1zM4%2012h1v1h-1zM5%2012h1v1h-1zM6%2012h1v1h-1zM15%2012h1v1h-1zM16%2012h1v1h-1zM17%2012h1v1h-1zM5%2013h1v1h-1zM6%2013h1v1h-1zM15%2013h1v1h-1zM16%2013h1v1h-1zM5%2014h1v1h-1zM6%2014h1v1h-1zM15%2014h1v1h-1zM16%2014h1v1h-1z%22%2F%3E%3Cpath%20fill%3D%22%2398a6b5%22%20d%3D%22M4%204h1v1h-1zM5%204h1v1h-1zM6%204h1v1h-1zM8%204h1v1h-1zM9%204h1v1h-1zM12%204h1v1h-1zM13%204h1v1h-1zM15%204h1v1h-1zM16%204h1v1h-1zM17%204h1v1h-1zM3%205h1v1h-1zM4%205h1v1h-1zM5%205h1v1h-1zM6%205h1v1h-1zM9%205h1v1h-1zM12%205h1v1h-1zM15%205h1v1h-1zM16%205h1v1h-1zM17%205h1v1h-1zM18%205h1v1h-1zM2%206h1v1h-1zM3%206h1v1h-1zM18%206h1v1h-1zM19%206h1v1h-1zM1%209h1v1h-1zM2%209h1v1h-1zM3%209h1v1h-1zM18%209h1v1h-1zM19%209h1v1h-1zM2%2010h1v1h-1zM3%2010h1v1h-1zM4%2010h1v1h-1zM17%2010h1v1h-1zM18%2010h1v1h-1zM19%2010h1v1h-1zM3%2013h1v1h-1zM4%2013h1v1h-1zM17%2013h1v1h-1zM18%2013h1v1h-1z%22%2F%3E%3Cpath%20fill%3D%22%23e4a9ae%22%20d%3D%22M3%202h1v1h-1zM18%202h1v1h-1zM3%203h1v1h-1zM4%203h1v1h-1zM17%203h1v1h-1zM18%203h1v1h-1zM10%2013h1v1h-1zM11%2013h1v1h-1z%22%2F%3E%3Cpath%20fill%3D%22%23fffdf8%22%20d%3D%22M7%209h1v1h-1zM14%209h1v1h-1zM7%2012h1v1h-1zM8%2012h1v1h-1zM9%2012h1v1h-1zM10%2012h1v1h-1zM11%2012h1v1h-1zM12%2012h1v1h-1zM13%2012h1v1h-1zM14%2012h1v1h-1zM7%2013h1v1h-1zM8%2013h1v1h-1zM9%2013h1v1h-1zM12%2013h1v1h-1zM13%2013h1v1h-1zM14%2013h1v1h-1zM7%2014h1v1h-1zM8%2014h1v1h-1zM9%2014h1v1h-1zM12%2014h1v1h-1zM13%2014h1v1h-1zM14%2014h1v1h-1zM7%2015h1v1h-1zM8%2015h1v1h-1zM9%2015h1v1h-1zM10%2015h1v1h-1zM11%2015h1v1h-1zM12%2015h1v1h-1zM13%2015h1v1h-1zM14%2015h1v1h-1z%22%2F%3E%3Cpath%20fill%3D%22%238fb796%22%20d%3D%22M6%209h1v1h-1zM15%209h1v1h-1zM6%2010h1v1h-1zM7%2010h1v1h-1zM14%2010h1v1h-1zM15%2010h1v1h-1z%22%2F%3E%3C%2Fsvg%3E');
+        color: var(--ink);
+        font:
+          16px/1.6 system-ui,
+          sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background-color: #e5eefb;
+        background-image:
+          linear-gradient(#b3c8e059 1px, transparent 1px),
+          linear-gradient(90deg, #b3c8e059 1px, transparent 1px);
+        background-size: 24px 24px;
+      }
+      main {
+        max-width: 1120px;
+        margin: auto;
+        padding: 30px clamp(20px, 5vw, 60px) 64px;
+      }
+      nav {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-bottom: 56px;
+      }
+      nav strong,
+      h1,
+      h2,
+      .qr-label {
+        font-family: 'Chalkboard SE', 'Kaiti SC', 'KaiTi', system-ui, sans-serif;
+      }
+      nav strong {
+        font-size: 1.65rem;
+      }
+      nav:before {
+        content: '';
+        width: 44px;
+        height: 40px;
+        background: var(--cat) center/contain no-repeat;
+      }
+      nav:after {
+        content: '';
+        height: 2px;
+        flex: 1;
+        background: var(--line);
+        transform: rotate(-0.5deg);
+      }
+      nav a {
+        order: 1;
+        color: var(--blue);
+      }
+      .paper {
+        position: relative;
+        background: var(--paper);
+        border: 1px solid #90a6c2;
+        border-radius: 9px 18px 10px 21px / 17px 8px 16px 9px;
+        box-shadow: 3px 5px 0 #acbfd859;
+        padding: clamp(26px, 4vw, 52px);
+        overflow-wrap: anywhere;
+      }
+      .paper:before {
+        content: '';
+        position: absolute;
+        top: -17px;
+        left: 18px;
+        width: 14px;
+        height: 48px;
+        border: 3px double var(--blue);
+        border-radius: 12px;
+        transform: rotate(18deg);
+      }
+      .paper:after {
+        content: '';
+        position: absolute;
+        right: 28px;
+        top: -45px;
+        width: 80px;
+        height: 65px;
+        background: var(--cat) center/contain no-repeat;
+        filter: drop-shadow(2px 3px 0 white);
+        transform: rotate(7deg);
+      }
+      h1 {
+        font-size: clamp(1.8rem, 4.5vw, 3rem);
+        margin: 0;
+        line-height: 1.25;
+      }
+      h2 {
+        font-size: 1.45rem;
+        margin: 34px 0 12px;
+      }
+      h2:after {
+        content: '';
+        display: inline-block;
+        width: 26%;
+        height: 2px;
+        margin-left: 16px;
+        vertical-align: middle;
+        background: var(--line);
+      }
+      .asset {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 185px;
+        gap: 24px;
+        padding: 16px 0;
+      }
+      .tag {
+        background: #dce6f5;
+        padding: 4px 10px;
+        border-radius: 5px;
+        font-family: ui-monospace, monospace;
+      }
+      .badge {
+        display: inline-block;
+        background: var(--blue);
+        color: white;
+        padding: 1px 9px;
+        transform: rotate(-3deg);
+        margin-left: 10px;
+      }
+      .meta,
+      time {
+        color: var(--muted);
+        font-size: 0.93rem;
+      }
+      .button {
+        display: inline-block;
+        text-decoration: none;
+        background: #41679a;
+        color: white;
+        font-weight: 700;
+        border-radius: 20px 17px 22px 15px;
+        padding: 10px 28px;
+      }
+      .button:hover {
+        background: #304e77;
+      }
+      a:focus-visible,
+      summary:focus-visible {
+        outline: 3px solid #426da1;
+        outline-offset: 3px;
+      }
+      .stub {
+        border-left: 3px dotted var(--line);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+      }
+      .stub img {
+        width: 120px;
+        height: 120px;
+      }
+      .qr-label {
+        font-weight: 700;
+      }
+      .notes {
+        white-space: pre-wrap;
+        margin: 6px 0 0;
+      }
+      .label {
+        background: #d2e0f4;
+        padding: 2px 7px;
+      }
+      .history {
+        border-bottom: 1px solid var(--line);
+        padding: 12px 4px;
+        overflow-wrap: anywhere;
+      }
+      .history summary {
+        cursor: pointer;
+        font-weight: 600;
+      }
+      .history time {
+        margin-left: 12px;
+      }
+      .history .asset {
+        padding-left: 12px;
+      }
+      .history .stub img {
+        width: 104px;
+        height: 104px;
+      }
+      @media (max-width: 620px) {
+        main {
+          padding: 20px 16px 40px;
+        }
+        nav {
+          margin-bottom: 42px;
+        }
+        nav strong {
+          font-size: 1.35rem;
+        }
+        .paper {
+          padding: 30px 19px 22px;
+        }
+        .paper:after {
+          width: 58px;
+          right: 14px;
+          top: -39px;
+        }
+        .asset {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 14px;
+        }
+        .stub {
+          border-left: 0;
+          border-top: 2px dotted var(--line);
+          flex-direction: row;
+          justify-content: flex-start;
+          padding-top: 12px;
+        }
+        .stub img {
+          width: 76px;
+          height: 76px;
+        }
+        .history time {
+          display: block;
+          margin: 0;
+        }
+        .tag {
+          font-size: 0.85rem;
+        }
+        .button {
+          padding: 10px 25px;
+        }
+      }
+
+      .embedded body {
+        background: transparent;
+        min-height: 0;
+      }
+      .embedded main {
+        max-width: none;
+        padding: 48px 5px 12px;
+      }
+      .embedded nav {
+        display: none;
+      }
+      .embedded .paper {
+        font-family: inherit;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <nav><strong>StudyCommit</strong><a href="./site/">项目介绍 ↗</a></nav>
+      <section class="paper">
+        <h1>StudyCommit APK 下载</h1>
+        <p id="status" role="status">正在加载版本…</p>
+        <div id="versions"></div>
+      </section>
+      <section id="archive" aria-label="历史版本"></section>
+    </main>
+    <script>
+      const statusText = document.querySelector('#status')
+      const versions = document.querySelector('#versions')
+      function add(parent, type, text, className) {
+        const element = document.createElement(type)
+        element.textContent = text
+        if (className) element.className = className
+        parent.append(element)
+        return element
+      }
+      async function load() {
+        try {
+          const owner = RELEASE_OWNER || location.hostname.split('.')[0]
+          const repo =
+            RELEASE_REPO || location.pathname.split('/').filter(Boolean)[0] || location.hostname
+          const response = await fetch(
+            'https://api.github.com/repos/' +
+              encodeURIComponent(owner) +
+              '/' +
+              encodeURIComponent(repo) +
+              '/releases?per_page=20',
+          )
+          if (!response.ok) throw new Error('HTTP ' + response.status)
+          const releases = await response.json()
+          const list = document.createDocumentFragment()
+          const archive = document.createDocumentFragment()
+          for (const release of releases.sort(
+            (a, b) => Date.parse(b.published_at) - Date.parse(a.published_at),
+          )) {
+            const assets = release.assets.filter(
+              (asset) =>
+                /\.apk$/i.test(asset.name) &&
+                asset.state === 'uploaded' &&
+                /^https:\/\/github\.com\//i.test(asset.browser_download_url),
+            )
+            if (!assets.length) continue
+            const latest = !list.childElementCount
+            if (!latest && !archive.childElementCount) add(archive, 'h2', '历史版本')
+            const card = latest ? add(list, 'article', '') : add(archive, 'details', '', 'history')
+            const title = add(card, latest ? 'p' : 'summary', '')
+            add(title, 'span', release.tag_name, 'tag')
+            if (latest) add(title, 'small', '最新', 'badge')
+            const date = add(
+              latest ? card : title,
+              'time',
+              new Date(release.published_at).toLocaleString('zh-CN'),
+            )
+            date.dateTime = release.published_at
+            for (const asset of assets) {
+              const row = add(card, 'div', '', 'asset')
+              const info = add(row, 'div', '')
+              if (assets.length > 1) add(info, 'strong', asset.name)
+              add(
+                info,
+                'p',
+                (asset.size / 1e6).toFixed(1) + ' MB · 下载 ' + asset.download_count + ' 次',
+                'meta',
+              )
+              add(info, 'a', '下载 APK', 'button').href = asset.browser_download_url
+              const stub = add(row, 'div', '', 'stub')
+              const qr = add(stub, 'img', '')
+              add(stub, 'span', '手机扫码下载', 'qr-label')
+              qr.loading = 'lazy'
+              qr.alt = '扫码下载 ' + asset.name
+              qr.src =
+                'https://api.qrserver.com/v1/create-qr-code/?size=288x288&qzone=4&data=' +
+                encodeURIComponent(asset.browser_download_url)
+            }
+            add(card, 'strong', '更新说明', 'label')
+            add(card, 'p', release.body || '暂无更新说明。', 'notes')
+          }
+          document.querySelector('#archive').replaceChildren(archive)
+          statusText.hidden = Boolean(list.childElementCount)
+          statusText.textContent = list.childElementCount
+            ? ''
+            : '最近 20 个版本中还没有可下载的 APK。'
+          versions.replaceChildren(list)
+        } catch (error) {
+          statusText.textContent = '加载失败，请稍后刷新页面。' + error.message
+        }
+      }
+      load()
+    </script>
+  </body>
 </html>

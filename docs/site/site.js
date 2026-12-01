@@ -186,3 +186,17 @@ if (typeof StudyCommitSketch !== 'undefined' && typeof ResizeObserver !== 'undef
     draw()
   })
 }
+
+// 版本说明、历史列表和移动端换行都可能改变同源下载便签的高度。
+const downloadFrame = document.querySelector('#apk-download')
+function fitDownloadFrame() {
+  const content = downloadFrame?.contentDocument?.querySelector('main')
+  if (!content) return
+  const fit = () => {
+    downloadFrame.style.height = Math.ceil(content.getBoundingClientRect().height) + 'px'
+  }
+  fit()
+  new ResizeObserver(fit).observe(content)
+}
+downloadFrame?.addEventListener('load', fitDownloadFrame)
+fitDownloadFrame()

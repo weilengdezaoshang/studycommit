@@ -47,3 +47,6 @@ apps/mobile/editor-web/.build/
 # 本地临时诊断文件
 *.tmp.mts
 *.tsbuildinfo
+
+*.apk
+!docs/RELEASE.md

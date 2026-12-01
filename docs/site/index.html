@@ -26,6 +26,7 @@
     <link rel="stylesheet" href="./styles.css?v=47b568d314" />
     <script src="./sketch-runtime.js?v=14f8cda054" defer></script>
     <script src="./site.js?v=30bd1cafcd" defer></script>
+    <link rel="icon" href="./assets/tabby.svg" />
   </head>
   <body>
     <a class="skip-link" href="#main">跳到正文</a>
@@ -67,18 +68,20 @@
     </svg>
     <header class="site-header wrap">
       <a class="brand" href="#" aria-label="StudyCommit 首页"
-        ><svg class="icon brand-icon"><use href="#i-book" /></svg
-        ><span>StudyCommit<span class="brand-note">一本慢慢变懂的记录册</span></span></a
+        ><img class="brand-icon" alt="" src="./assets/tabby.svg" /><span
+          >StudyCommit<span class="brand-note">一本慢慢变懂的记录册</span></span
+        ></a
       >
       <nav class="desktop-nav" aria-label="主导航">
-        <a href="#product">翻翻记录册</a><a href="#puzzle">拼图画册</a
+        <a href="#product">翻翻记录册</a><a href="#puzzle">拼图画册</a><a href="#apk">APK 下载</a
         ><a href="#start">开始使用 <span aria-hidden="true">↗</span></a>
       </nav>
       <details class="mobile-menu">
         <summary aria-label="展开导航菜单"><span></span><span></span></summary>
         <nav aria-label="手机导航">
           <a href="#product">翻翻记录册</a><a href="#puzzle">拼图画册</a
-          ><a href="#platforms">在不同设备上记录</a><a href="#start">开始使用</a>
+          ><a href="#platforms">在不同设备上记录</a><a href="#apk">APK 下载</a
+          ><a href="#start">开始使用</a>
         </nav>
       </details>
     </header>
@@ -419,19 +422,25 @@
         </div>
       </section>
 
+      <section class="wrap section-space apk-section" id="apk" aria-label="Android 安装包">
+        <iframe
+          id="apk-download"
+          title="StudyCommit Android 安装包下载与历史版本"
+          src="../index.html?embed"
+          loading="lazy"
+        ></iframe>
+        <a class="text-link" href="../index.html">打开独立下载页 ↗</a>
+      </section>
+
       <section class="start-section wrap" id="start" aria-labelledby="start-title">
         <div class="start-paper comic-paper" data-sketch>
           <div class="start-copy">
             <span class="pencil-label">下一页，留给你</span>
             <h2 id="start-title">从今天的一点点开始。</h2>
-            <p>看看源码，翻翻开发指南，<br />也欢迎把你的想法写进这个项目。</p>
+            <p>下载安装包，或阅读开发指南。</p>
             <div class="start-links">
-              <a
-                class="button primary"
-                href="https://github.com/weilengdezaoshang/studycommit"
-                target="_blank"
-                rel="noopener noreferrer"
-                >前往 GitHub <span aria-hidden="true">↗</span></a
+              <a class="button primary" href="#apk"
+                >下载 Android APK <span aria-hidden="true">↗</span></a
               ><a
                 class="text-link"
                 href="https://github.com/weilengdezaoshang/studycommit/blob/main/docs/DEVELOPMENT_SETUP.md"
@@ -462,7 +471,7 @@ pnpm dev:desktop</code></pre>
     <footer class="site-footer wrap">
       <div>
         <a class="brand" href="#"
-          ><svg class="icon brand-icon"><use href="#i-book" /></svg><span>StudyCommit</span></a
+          ><img class="brand-icon" alt="" src="./assets/tabby.svg" /><span>StudyCommit</span></a
         >
         <p>每一点记录，都在拼出自己的理解。</p>
       </div>

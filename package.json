@@ -15,6 +15,7 @@
     "dev:desktop": "pnpm --filter @studycommit/desktop dev",
     "dev:mobile": "pnpm --filter @studycommit/mobile dev",
     "dev:ios": "pnpm --filter @studycommit/mobile ios",
+    "release:apk": "node scripts/release-apk.mjs",
     "dev:android": "pnpm --filter @studycommit/mobile android",
     "infra:up": "docker compose up -d --wait",
     "infra:down": "docker compose down",
